@@ -1,0 +1,105 @@
+/* ============================================
+   ProVoice Esports — Root Configuration
+   The Modern Pro (Futuristik & Elegan)
+   ============================================ */
+
+/* --- Google Fonts --- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rajdhani:wght@500;600;700&display=swap');
+
+/* --- CSS Variables (Arna / Warna & Font) --- */
+:root {
+  /* Palet Utama (The Core Trio) */
+  --midnight-navy: #0A1128;
+  --electric-cyan: #00F2FF;
+  --silver-chrome: #C0C0C2;
+
+  /* Skema Tambahan */
+  --primary: #00F2FF;
+  --secondary: #1A2238;
+  --accent: #FFFFFF;
+  --neutral: #8E9AAE;
+
+  /* Semantic mapping (60-30-10) */
+  --bg-main: var(--midnight-navy);
+  --text-primary: var(--accent);
+  --text-secondary: var(--silver-chrome);
+  --text-muted: var(--neutral);
+  --cta: var(--electric-cyan);
+  --cta-glow: rgba(0, 242, 255, 0.5);
+
+  /* Typography */
+  --font-header: 'Rajdhani', sans-serif;
+  --font-body: 'Inter', sans-serif;
+
+  /* Font weights */
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  /* Spacing & radius (optional, untuk konsistensi) */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+}
+
+/* --- Reset & Base --- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  font-weight: var(--fw-regular);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text-primary);
+  background-color: var(--bg-main);
+  padding-top: 5rem; /* ruang untuk nav fixed */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Header/Title — Rajdhani */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-header);
+  font-weight: var(--fw-bold);
+  color: var(--text-primary);
+}
+
+/* --- Scrollbar (Webkit: Chrome, Edge, Safari) --- */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--neutral);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--silver-chrome);
+}
+
+::-webkit-scrollbar-corner {
+  background: var(--secondary);
+}
+
+/* --- Scrollbar (Firefox) --- */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--neutral) var(--secondary);
+}

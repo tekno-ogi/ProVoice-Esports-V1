@@ -1,0 +1,299 @@
+/* ============================================
+   ProVoice Esports — Responsive Styles
+   Navigasi: mobile, tablet, desktop
+   ============================================ */
+
+/* ---------- Mobile: layar kecil (< 768px) ---------- */
+@media (max-width: 767px) {
+  .nav__toggle {
+    display: flex;
+    order: -1;
+  }
+
+  .nav__side--left,
+  .nav__side--right {
+    display: none !important;
+  }
+
+  .nav__brand {
+    flex: 1;
+    justify-content: center;
+  }
+
+  .nav__logo {
+    height: 36px;
+  }
+
+  .nav__name {
+    font-size: 1.35rem;
+  }
+
+  /* Drawer: overlay fullscreen */
+  .nav__drawer {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding-top: 5rem;
+    background-color: var(--bg-main);
+    visibility: hidden;
+    opacity: 0;
+    transition: visibility 0.3s ease, opacity 0.3s ease;
+    z-index: 999;
+    overflow-y: auto;
+  }
+
+  .nav.nav--open .nav__drawer {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  .nav.nav--open .nav__toggle-icon--open {
+    display: none;
+  }
+
+  .nav.nav--open .nav__toggle-icon--close {
+    display: block;
+  }
+
+  .nav__drawer-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: calc(100% - 2rem);
+    max-width: 200px;
+    margin: 0 auto 1.25rem;
+    padding: 0.875rem 1.5rem;
+    font-family: var(--font-header);
+    font-weight: var(--fw-semibold);
+    font-size: 1rem;
+    letter-spacing: 0.04em;
+    color: var(--electric-cyan);
+    background: transparent;
+    border: 2px solid var(--electric-cyan);
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 0 20px var(--cta-glow);
+    transition: color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+  }
+
+  .nav__drawer-close:active {
+    transform: scale(0.98);
+  }
+
+  .nav__drawer-close:hover {
+    color: var(--bg-main);
+    background: var(--electric-cyan);
+    box-shadow: 0 0 24px var(--electric-cyan);
+  }
+
+  .nav__drawer-close i {
+    font-size: 1.125rem;
+  }
+
+  .nav__drawer-menu {
+    list-style: none;
+    margin: 0;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .nav__drawer-menu li {
+    display: block;
+  }
+
+  .nav__drawer-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 1.25rem;
+    font-family: var(--font-body);
+    font-weight: var(--fw-medium);
+    font-size: 1rem;
+    color: var(--text-primary);
+    text-decoration: none;
+    background-color: var(--secondary);
+    border-radius: var(--radius-md);
+    transition: color 0.2s ease, background-color 0.2s ease;
+  }
+
+  .nav__drawer-link:hover {
+    color: var(--electric-cyan);
+    background-color: rgba(0, 242, 255, 0.12);
+  }
+}
+
+/* ---------- Mobile sangat kecil (< 480px) ---------- */
+@media (max-width: 479px) {
+  .nav {
+    padding: 0.5rem 1rem;
+    gap: 0.5rem;
+  }
+
+  .nav__brand {
+    padding: 0.5rem 1rem;
+  }
+
+  .nav__logo {
+    height: 32px;
+  }
+
+  .nav__name {
+    font-size: 1.2rem;
+  }
+
+  .nav__toggle {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* ---------- Tablet & Desktop (≥ 768px) ---------- */
+@media (min-width: 768px) {
+  .nav__toggle {
+    display: none;
+  }
+
+  .nav__side--left,
+  .nav__side--right {
+    display: flex;
+  }
+
+  .nav__drawer {
+    display: none !important;
+  }
+
+  .nav__logo {
+    height: 48px;
+  }
+
+  .nav__name {
+    font-size: 1.75rem;
+  }
+}
+
+/* ---------- Desktop lebar (≥ 992px) ---------- */
+@media (min-width: 992px) {
+  .nav {
+    padding: 0.85rem 2rem;
+    gap: 1.25rem;
+  }
+
+  .nav__link {
+    padding: 0.65rem 1.15rem;
+    font-size: 1rem;
+  }
+
+  .nav__brand {
+    padding: 0.85rem 2rem;
+  }
+
+  .nav__name {
+    font-size: 1.85rem;
+  }
+}
+
+/* ---------- Layar besar (≥ 1200px) ---------- */
+@media (min-width: 1200px) {
+  .nav {
+    padding: 1rem 2.5rem;
+  }
+
+  .nav__logo {
+    height: 52px;
+  }
+
+  .nav__name {
+    font-size: 2rem;
+  }
+}
+
+/* ============================================
+   Responsive — Section Hero, About, Services, dll.
+   (styles media yang sebelumnya di index.css)
+   ============================================ */
+
+@media (min-width: 768px) {
+  .hero__grid {
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 4rem;
+    align-items: center;
+    text-align: left;
+  }
+
+  .hero__content {
+    margin: 0;
+    text-align: left;
+    max-width: none;
+    padding-right: 1rem;
+  }
+
+  .hero__inner .hero__grid .hero__content .hero__desc {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .hero__actions {
+    margin-bottom: 1.75rem;
+    justify-content: flex-start;
+  }
+
+  .hero__stack {
+    width: min(100%, 360px);
+    margin-left: auto;
+    margin-right: 0;
+  }
+
+  .about__body {
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+  }
+
+  .services__grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+
+  .faq__list {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+  }
+
+  .pricing__grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .testimoni__item {
+    width: 240px;
+  }
+}
+
+@media (min-width: 640px) {
+  .why-us__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.75rem;
+  }
+
+  .contact__map {
+    height: 320px;
+  }
+}
+
+@media (min-width: 992px) {
+  .why-us__grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+  }
+
+  .contact__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+    align-items: start;
+  }
+}

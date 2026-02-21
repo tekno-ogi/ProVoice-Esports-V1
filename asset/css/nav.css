@@ -1,0 +1,205 @@
+/* ============================================
+   ProVoice Esports — Navigation (Fixed, Tengah)
+   ============================================ */
+
+/* Animasi masuk navigasi */
+@keyframes navSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes navFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 1.5rem;
+  gap: 1rem;
+  background-color: transparent;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  animation: navSlideIn 0.6s ease-out backwards;
+}
+
+/* Full background ketika user scroll ke bawah */
+.nav.nav--scrolled {
+  background-color: rgba(10, 17, 40, 0.95);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.25);
+}
+
+.nav__side--left {
+  justify-content: flex-end;
+  padding-right: 0.75rem;
+  animation: navFadeUp 0.5s ease-out 0.15s backwards;
+}
+
+.nav__side--right {
+  justify-content: flex-start;
+  padding-left: 0.75rem;
+  animation: navFadeUp 0.5s ease-out 0.25s backwards;
+}
+
+.nav .nav__brand {
+  animation: navFadeUp 0.5s ease-out 0.2s backwards;
+}
+
+/* Sisi kiri/kanan — yang melebar (flex:1), menu di dalam hanya selebar isi */
+.nav__side {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+
+/* Menu — satu background disambung, lebar ikut isi (tidak memanjang) */
+.nav__menu {
+  display: inline-flex;
+  align-items: stretch;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background-color: var(--secondary);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.nav__menu li {
+  display: flex;
+}
+
+.nav__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-body);
+  font-weight: var(--fw-medium);
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  text-decoration: none;
+  padding: 0.6rem 1rem;
+  transition: color 0.2s ease, background-color 0.2s ease;
+  background-color: transparent;
+}
+
+.nav__link:hover {
+  color: var(--electric-cyan);
+  background-color: rgba(0, 242, 255, 0.1);
+}
+
+.nav__brand {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1.75rem;
+  background-color: var(--secondary);
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  color: var(--text-primary);
+  transition: opacity 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Pembatas kiri & kanan — garis vertikal dengan glow */
+.nav__brand::before,
+.nav__brand::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2px;
+  height: 70%;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    var(--electric-cyan),
+    var(--electric-cyan),
+    transparent
+  );
+  border-radius: 2px;
+  box-shadow: 0 0 8px var(--cta-glow);
+  opacity: 0.9;
+}
+
+.nav__brand::before {
+  left: 0.5rem;
+}
+
+.nav__brand::after {
+  right: 0.5rem;
+}
+
+.nav__brand:hover {
+  opacity: 0.95;
+  box-shadow: 0 0 12px var(--cta-glow);
+}
+
+.nav__brand:hover::before,
+.nav__brand:hover::after {
+  box-shadow: 0 0 12px var(--electric-cyan);
+  opacity: 1;
+}
+
+.nav__logo {
+  display: block;
+  height: 40px;
+  width: auto;
+  object-fit: contain;
+}
+
+.nav__name {
+  font-family: var(--font-header);
+  font-weight: var(--fw-bold);
+  font-size: 1.5rem;
+  letter-spacing: 0.02em;
+}
+
+/* ========== Mobile Navigation (< 768px) ========== */
+.nav__toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-sm);
+  background-color: var(--secondary);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.nav__toggle:hover {
+  background-color: rgba(0, 242, 255, 0.15);
+  color: var(--electric-cyan);
+}
+
+.nav__toggle-icon--close {
+  display: none;
+}
+
+.nav__drawer {
+  display: none;
+}
